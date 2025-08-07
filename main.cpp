@@ -3316,7 +3316,8 @@ int main(int argc, char *argv[]) {
 	char szProgramProcPath[100];
 	char szProgramDir[256];
 	string strLogDir, strConfigFile;
-	struct stat statBuf {};
+	struct stat statBuf;
+	memset(&statBuf, 0, sizeof(statBuf));
 
 	g_ConfigItemVec.clear();
 	sprintf(szProgramProcPath, "/proc/%d/exe", getpid());
