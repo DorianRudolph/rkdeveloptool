@@ -1,4 +1,4 @@
-project('rkdeveloptool', 'cpp', version: '1.0.0')
+project('rkdeveloptool', 'cpp', version: '1.0.0', default_options: ['cpp_std=c++11'])
 
 libusb = dependency('libusb-1.0')
 
@@ -22,13 +22,15 @@ executable('rkdeveloptool',
     install: true)
 
 
-# Install udev rules for the usb part
-udev = dependency('udev')
-udev_rules_dir = udev.get_pkgconfig_variable('udevdir') + '/rules.d'
-install_data(
-    ['99-rk-rockusb.rules'],
-    install_dir: udev_rules_dir,
-)
+# Install udev rules for the usb part (Linux only)
+if host_machine.system() == 'linux'
+  udev = dependency('udev')
+  udev_rules_dir = udev.get_pkgconfig_variable('udevdir') + '/rules.d'
+  install_data(
+      ['99-rk-rockusb.rules'],
+      install_dir: udev_rules_dir,
+  )
+endif
 
 # Build and install the man pages
 scdoc = dependency('scdoc', native: true, required: get_option('man-pages'))
